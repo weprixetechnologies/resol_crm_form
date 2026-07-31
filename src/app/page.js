@@ -39,7 +39,7 @@ export default function PublicForm() {
     setStatus('submitting');
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://apicrm.cursiveletters.in/api';
       const res = await fetch(`${apiUrl}/public-form/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -121,10 +121,10 @@ export default function PublicForm() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-            Partner Registration
+            Customer Profile Form
           </h1>
           <p className="text-base text-slate-500">
-            Please fill out your professional details carefully to ensure accurate processing into our CRM system.
+            Please fill out your details carefully to ensure accurate processing into RESOL CRM.
           </p>
         </div>
 
