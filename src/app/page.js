@@ -88,6 +88,10 @@ export default function PublicForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!formData.email?.trim() && !formData.mobile?.trim()) {
+      toast.error('Please provide at least one contact method (Email or Mobile Number).');
+      return;
+    }
     setStatus('submitting');
 
     try {
@@ -117,8 +121,8 @@ export default function PublicForm() {
       setStatus('success');
       toast.success('Registration completed successfully!');
       setFormData({
-        name: '', email: '', mobile: '', city: '', state: '', 
-        designation: '', institute: '', department: '', 
+        name: '', email: '', mobile: '', city: '', state: '',
+        designation: '', institute: '', department: '',
         region_type: 'indian', country_code: '', remarks: '', staffcode: formData.staffcode
       });
     } catch (err) {
@@ -150,7 +154,7 @@ export default function PublicForm() {
           <p className="text-slate-600 mb-6 text-sm">
             Thank you! The details have been successfully recorded in our system.
           </p>
-          <button 
+          <button
             onClick={() => setStatus('idle')}
             className="w-full bg-slate-900 hover:bg-indigo-600 text-white font-semibold py-3 px-6 rounded-xl transition-colors shadow-sm"
           >
@@ -164,7 +168,7 @@ export default function PublicForm() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-6 px-4 md:px-8">
       <div className="w-full max-w-[1400px] mx-auto">
-        
+
         {/* Compact Header */}
         <div className="mb-4">
           <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -177,7 +181,7 @@ export default function PublicForm() {
 
         {/* Compact Main Form */}
         <form onSubmit={handleSubmit} className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-          
+
           {/* Section 1: Personal Details */}
           <div>
             <h3 className="text-sm font-bold text-slate-800 pb-2 mb-3 border-b border-slate-100 flex items-center">
@@ -188,7 +192,7 @@ export default function PublicForm() {
               {/* Full Name - 25% (3/12) */}
               <div className="col-span-12 md:col-span-6 lg:col-span-3">
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name <span className="text-rose-500">*</span></label>
-                <input 
+                <input
                   type="text" name="name" required
                   value={formData.name} onChange={handleChange}
                   className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
@@ -203,8 +207,8 @@ export default function PublicForm() {
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <Mail className="w-4 h-4 text-slate-400" />
                   </div>
-                  <input 
-                    type="email" name="email" 
+                  <input
+                    type="email" name="email"
                     value={formData.email} onChange={handleChange}
                     className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
                     placeholder="john@example.com"
@@ -215,8 +219,8 @@ export default function PublicForm() {
               {/* Country Code - 12% (1.5 / 12 -> 2/12) */}
               <div className="col-span-4 sm:col-span-3 lg:col-span-1">
                 <label className="block text-xs font-semibold text-slate-700 mb-1">ISD Code</label>
-                <input 
-                  type="text" name="country_code" 
+                <input
+                  type="text" name="country_code"
                   value={formData.country_code} onChange={handleChange}
                   className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-center"
                   placeholder="+91"
@@ -230,8 +234,8 @@ export default function PublicForm() {
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <Phone className="w-4 h-4 text-slate-400" />
                   </div>
-                  <input 
-                    type="tel" name="mobile" 
+                  <input
+                    type="tel" name="mobile"
                     value={formData.mobile} onChange={handleChange}
                     className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
                     placeholder="9876543210"
@@ -250,8 +254,8 @@ export default function PublicForm() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Institute / Organization</label>
-                <input 
-                  type="text" name="institute" 
+                <input
+                  type="text" name="institute"
                   value={formData.institute} onChange={handleChange}
                   className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
                   placeholder="e.g. University of Science"
@@ -259,8 +263,8 @@ export default function PublicForm() {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Department</label>
-                <input 
-                  type="text" name="department" 
+                <input
+                  type="text" name="department"
                   value={formData.department} onChange={handleChange}
                   className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
                   placeholder="e.g. Physics"
@@ -268,8 +272,8 @@ export default function PublicForm() {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Designation</label>
-                <input 
-                  type="text" name="designation" 
+                <input
+                  type="text" name="designation"
                   value={formData.designation} onChange={handleChange}
                   className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
                   placeholder="e.g. Professor"
@@ -288,8 +292,8 @@ export default function PublicForm() {
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Country</label>
                 <div className="relative">
-                  <select 
-                    name="region_type" 
+                  <select
+                    name="region_type"
                     value={formData.region_type} onChange={handleChange}
                     className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all appearance-none font-medium"
                   >
@@ -304,8 +308,8 @@ export default function PublicForm() {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">State</label>
-                <input 
-                  type="text" name="state" 
+                <input
+                  type="text" name="state"
                   value={formData.state} onChange={handleChange}
                   className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
                   placeholder="e.g. Delhi"
@@ -313,8 +317,8 @@ export default function PublicForm() {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">City</label>
-                <input 
-                  type="text" name="city" 
+                <input
+                  type="text" name="city"
                   value={formData.city} onChange={handleChange}
                   className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
                   placeholder="e.g. New Delhi"
@@ -333,7 +337,7 @@ export default function PublicForm() {
               {/* Assigned Staff Code */}
               <div className="lg:col-span-4">
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Assigned Staff Code <span className="text-rose-500">*</span></label>
-                <input 
+                <input
                   type="text" name="staffcode" required
                   value={formData.staffcode} onChange={handleChange}
                   className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all font-mono uppercase tracking-widest text-base font-bold"
@@ -342,12 +346,12 @@ export default function PublicForm() {
                 />
                 <p className="text-[11px] text-slate-500 mt-1">Unique 4-character code assigned to your facilitator.</p>
               </div>
-              
+
               {/* Remarks / Notes */}
               <div className="lg:col-span-8">
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Remarks / Notes</label>
-                <textarea 
-                  name="remarks" 
+                <textarea
+                  name="remarks"
                   value={formData.remarks} onChange={handleChange}
                   rows="2"
                   className="w-full h-[62px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all resize-none"
@@ -359,8 +363,8 @@ export default function PublicForm() {
 
           {/* Submit Action Area */}
           <div className="pt-3 border-t border-slate-100 flex items-center justify-end">
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={status === 'submitting'}
               className="w-full sm:w-auto h-12 px-8 bg-slate-900 hover:bg-indigo-600 text-white rounded-xl font-bold text-sm shadow-md transition-all transform active:scale-95 disabled:opacity-70 disabled:pointer-events-none flex items-center justify-center tracking-wide"
             >
