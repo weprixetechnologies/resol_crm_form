@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Loader2, CheckCircle2, AlertCircle, MapPin, Briefcase, Mail, Phone, Users, ShieldAlert } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertCircle, MapPin, Briefcase, Mail, Phone, Users, ShieldAlert, RotateCcw } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const COUNTRIES = [
@@ -86,6 +86,26 @@ export default function PublicForm() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleReset = () => {
+    const savedStaffCode = localStorage.getItem('saved_staffcode') || '';
+    setFormData({
+      name: '',
+      email: '',
+      mobile: '',
+      city: '',
+      state: '',
+      designation: '',
+      institute: '',
+      department: '',
+      region_type: 'indian',
+      country_code: '',
+      remarks: '',
+      staffcode: savedStaffCode
+    });
+    setStatus('idle');
+    toast.success('Form reset successfully.');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.email?.trim() && !formData.mobile?.trim()) {
@@ -106,12 +126,16 @@ export default function PublicForm() {
 
       if (!res.ok || !data.success) {
         let errMessage = 'Submission failed';
+        let errCode = null;
         if (data.error?.message) {
           errMessage = data.error.message;
+          errCode = data.error.code;
         } else if (data.message) {
           errMessage = data.message;
         }
-        throw new Error(errMessage);
+        const errorObj = new Error(errMessage);
+        errorObj.code = errCode;
+        throw errorObj;
       }
 
       if (formData.staffcode) {
@@ -127,19 +151,35 @@ export default function PublicForm() {
       });
     } catch (err) {
       console.error(err);
-      setStatus('error');
-      toast.error(err.message || 'An unexpected error occurred. Please try again.', {
-        duration: 5000,
-        style: {
-          background: '#fee2e2',
-          color: '#b91c1c',
-          border: '1px solid #fecaca',
-        },
-        iconTheme: {
-          primary: '#b91c1c',
-          secondary: '#fee2e2',
-        },
-      });
+      if (err.message === 'Customer Exist' || err.code === 'CUSTOMER_EXISTS') {
+        setStatus('customer_exists');
+        toast.error('Customer Exist', {
+          duration: 5000,
+          style: {
+            background: '#fef3c7',
+            color: '#92400e',
+            border: '1px solid #fde68a',
+          },
+          iconTheme: {
+            primary: '#d97706',
+            secondary: '#fef3c7',
+          },
+        });
+      } else {
+        setStatus('error');
+        toast.error(err.message || 'An unexpected error occurred. Please try again.', {
+          duration: 5000,
+          style: {
+            background: '#fee2e2',
+            color: '#b91c1c',
+            border: '1px solid #fecaca',
+          },
+          iconTheme: {
+            primary: '#b91c1c',
+            secondary: '#fee2e2',
+          },
+        });
+      }
     }
   };
 
@@ -154,12 +194,45 @@ export default function PublicForm() {
           <p className="text-slate-600 mb-6 text-sm">
             Thank you! The details have been successfully recorded in our system.
           </p>
-          <button
-            onClick={() => setStatus('idle')}
-            className="w-full bg-slate-900 hover:bg-indigo-600 text-white font-semibold py-3 px-6 rounded-xl transition-colors shadow-sm"
-          >
-            Submit Another Registration
-          </button>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              onClick={handleReset}
+              className="w-full bg-slate-900 hover:bg-indigo-600 text-white font-semibold py-3 px-6 rounded-xl transition-colors shadow-sm text-sm"
+            >
+              Submit Another Registration
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (status === 'customer_exists') {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
+        <div className="max-w-lg w-full bg-white p-8 rounded-2xl shadow-sm border border-slate-200 text-center">
+          <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <AlertCircle className="w-8 h-8 text-amber-600" />
+          </div>
+          <h2 className="text-2xl font-bold text-slate-900 mb-2">Customer Exist</h2>
+          <p className="text-slate-600 mb-6 text-sm">
+            A customer with this email address or mobile number already exists in our system.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              onClick={handleReset}
+              className="w-full sm:w-1/2 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-6 rounded-xl transition-colors shadow-sm text-sm flex items-center justify-center"
+            >
+              <RotateCcw className="w-4 h-4 mr-2" />
+              Reset Form
+            </button>
+            <button
+              onClick={() => setStatus('idle')}
+              className="w-full sm:w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-6 rounded-xl transition-colors text-sm"
+            >
+              Edit Details
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -362,7 +435,16 @@ export default function PublicForm() {
           </div>
 
           {/* Submit Action Area */}
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-end">
+          <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={handleReset}
+              disabled={status === 'submitting'}
+              className="w-full sm:w-auto h-12 px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-sm transition-all disabled:opacity-70 flex items-center justify-center"
+            >
+              <RotateCcw className="w-4 h-4 mr-2" />
+              Reset Form
+            </button>
             <button
               type="submit"
               disabled={status === 'submitting'}
