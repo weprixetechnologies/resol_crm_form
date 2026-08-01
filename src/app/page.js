@@ -69,6 +69,9 @@ export default function PublicForm() {
     department: '',
     region_type: 'indian',
     country_code: '',
+    status: 'active',
+    tag1: '',
+    tag2: '',
     remarks: '',
     staffcode: ''
   });
@@ -99,6 +102,9 @@ export default function PublicForm() {
       department: '',
       region_type: 'indian',
       country_code: '',
+      status: 'active',
+      tag1: '',
+      tag2: '',
       remarks: '',
       staffcode: savedStaffCode
     });
@@ -400,12 +406,48 @@ export default function PublicForm() {
             </div>
           </div>
 
-          {/* Section 4: Administrative Information */}
+          {/* Section 4: Administrative Information & Tags */}
           <div>
             <h3 className="text-sm font-bold text-slate-800 pb-2 mb-3 border-b border-slate-100 flex items-center">
               <ShieldAlert className="w-4 h-4 mr-2 text-indigo-600" />
-              Administrative Information
+              Administrative & Tag Information
             </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mb-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                <div className="relative">
+                  <select
+                    name="status"
+                    value={formData.status} onChange={handleChange}
+                    className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all appearance-none font-medium"
+                  >
+                    <option value="active">Active</option>
+                    <option value="unverified">Unverified</option>
+                  </select>
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Tag 1</label>
+                <input
+                  type="text" name="tag1"
+                  value={formData.tag1} onChange={handleChange}
+                  className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+                  placeholder="e.g. VIP"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Tag 2</label>
+                <input
+                  type="text" name="tag2"
+                  value={formData.tag2} onChange={handleChange}
+                  className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+                  placeholder="e.g. Newsletter"
+                />
+              </div>
+            </div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-4 items-start">
               {/* Assigned Staff Code */}
               <div className="lg:col-span-4">
