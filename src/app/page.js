@@ -5,59 +5,60 @@ import { Loader2, CheckCircle2, AlertCircle, MapPin, Briefcase, Mail, Phone, Use
 import toast from 'react-hot-toast';
 
 const COUNTRIES = [
-  { label: 'India', value: 'indian' },
-  { label: 'United States', value: 'abroad' },
-  { label: 'United Kingdom', value: 'abroad' },
-  { label: 'Canada', value: 'abroad' },
-  { label: 'Australia', value: 'abroad' },
-  { label: 'United Arab Emirates', value: 'abroad' },
-  { label: 'Singapore', value: 'abroad' },
-  { label: 'Germany', value: 'abroad' },
-  { label: 'France', value: 'abroad' },
-  { label: 'Japan', value: 'abroad' },
-  { label: 'China', value: 'abroad' },
-  { label: 'Saudi Arabia', value: 'abroad' },
-  { label: 'Qatar', value: 'abroad' },
-  { label: 'Kuwait', value: 'abroad' },
-  { label: 'Oman', value: 'abroad' },
-  { label: 'Bahrain', value: 'abroad' },
-  { label: 'Nepal', value: 'abroad' },
-  { label: 'Bangladesh', value: 'abroad' },
-  { label: 'Sri Lanka', value: 'abroad' },
-  { label: 'Pakistan', value: 'abroad' },
-  { label: 'Malaysia', value: 'abroad' },
-  { label: 'Indonesia', value: 'abroad' },
-  { label: 'Thailand', value: 'abroad' },
-  { label: 'Vietnam', value: 'abroad' },
-  { label: 'Philippines', value: 'abroad' },
-  { label: 'South Korea', value: 'abroad' },
-  { label: 'South Africa', value: 'abroad' },
-  { label: 'Nigeria', value: 'abroad' },
-  { label: 'Kenya', value: 'abroad' },
-  { label: 'Egypt', value: 'abroad' },
-  { label: 'Brazil', value: 'abroad' },
-  { label: 'Mexico', value: 'abroad' },
-  { label: 'Argentina', value: 'abroad' },
-  { label: 'Italy', value: 'abroad' },
-  { label: 'Spain', value: 'abroad' },
-  { label: 'Netherlands', value: 'abroad' },
-  { label: 'Switzerland', value: 'abroad' },
-  { label: 'Sweden', value: 'abroad' },
-  { label: 'Norway', value: 'abroad' },
-  { label: 'Denmark', value: 'abroad' },
-  { label: 'Finland', value: 'abroad' },
-  { label: 'Ireland', value: 'abroad' },
-  { label: 'Belgium', value: 'abroad' },
-  { label: 'Austria', value: 'abroad' },
-  { label: 'Poland', value: 'abroad' },
-  { label: 'Russia', value: 'abroad' },
-  { label: 'Turkey', value: 'abroad' },
-  { label: 'Israel', value: 'abroad' },
-  { label: 'New Zealand', value: 'abroad' },
-  { label: 'Other / Abroad', value: 'abroad' }
+  { label: 'India', value: 'indian', code: '+91' },
+  { label: 'United States', value: 'abroad', code: '+1' },
+  { label: 'United Kingdom', value: 'abroad', code: '+44' },
+  { label: 'Canada', value: 'abroad', code: '+1' },
+  { label: 'Australia', value: 'abroad', code: '+61' },
+  { label: 'United Arab Emirates', value: 'abroad', code: '+971' },
+  { label: 'Singapore', value: 'abroad', code: '+65' },
+  { label: 'Germany', value: 'abroad', code: '+49' },
+  { label: 'France', value: 'abroad', code: '+33' },
+  { label: 'Japan', value: 'abroad', code: '+81' },
+  { label: 'China', value: 'abroad', code: '+86' },
+  { label: 'Saudi Arabia', value: 'abroad', code: '+966' },
+  { label: 'Qatar', value: 'abroad', code: '+974' },
+  { label: 'Kuwait', value: 'abroad', code: '+965' },
+  { label: 'Oman', value: 'abroad', code: '+968' },
+  { label: 'Bahrain', value: 'abroad', code: '+973' },
+  { label: 'Nepal', value: 'abroad', code: '+977' },
+  { label: 'Bangladesh', value: 'abroad', code: '+880' },
+  { label: 'Sri Lanka', value: 'abroad', code: '+94' },
+  { label: 'Pakistan', value: 'abroad', code: '+92' },
+  { label: 'Malaysia', value: 'abroad', code: '+60' },
+  { label: 'Indonesia', value: 'abroad', code: '+62' },
+  { label: 'Thailand', value: 'abroad', code: '+66' },
+  { label: 'Vietnam', value: 'abroad', code: '+84' },
+  { label: 'Philippines', value: 'abroad', code: '+63' },
+  { label: 'South Korea', value: 'abroad', code: '+82' },
+  { label: 'South Africa', value: 'abroad', code: '+27' },
+  { label: 'Nigeria', value: 'abroad', code: '+234' },
+  { label: 'Kenya', value: 'abroad', code: '+254' },
+  { label: 'Egypt', value: 'abroad', code: '+20' },
+  { label: 'Brazil', value: 'abroad', code: '+55' },
+  { label: 'Mexico', value: 'abroad', code: '+52' },
+  { label: 'Argentina', value: 'abroad', code: '+54' },
+  { label: 'Italy', value: 'abroad', code: '+39' },
+  { label: 'Spain', value: 'abroad', code: '+34' },
+  { label: 'Netherlands', value: 'abroad', code: '+31' },
+  { label: 'Switzerland', value: 'abroad', code: '+41' },
+  { label: 'Sweden', value: 'abroad', code: '+46' },
+  { label: 'Norway', value: 'abroad', code: '+47' },
+  { label: 'Denmark', value: 'abroad', code: '+45' },
+  { label: 'Finland', value: 'abroad', code: '+358' },
+  { label: 'Ireland', value: 'abroad', code: '+353' },
+  { label: 'Belgium', value: 'abroad', code: '+32' },
+  { label: 'Austria', value: 'abroad', code: '+43' },
+  { label: 'Poland', value: 'abroad', code: '+48' },
+  { label: 'Russia', value: 'abroad', code: '+7' },
+  { label: 'Turkey', value: 'abroad', code: '+90' },
+  { label: 'Israel', value: 'abroad', code: '+972' },
+  { label: 'New Zealand', value: 'abroad', code: '+64' },
+  { label: 'Other / Abroad', value: 'abroad', code: '' }
 ];
 
 export default function PublicForm() {
+  const [selectedCountry, setSelectedCountry] = useState('India');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -89,8 +90,22 @@ export default function PublicForm() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleCountryChange = (e) => {
+    const countryName = e.target.value;
+    setSelectedCountry(countryName);
+    const countryObj = COUNTRIES.find(c => c.label === countryName);
+    if (countryObj) {
+      setFormData(prev => ({
+        ...prev,
+        region_type: countryObj.value,
+        country_code: countryObj.code !== undefined ? countryObj.code : prev.country_code
+      }));
+    }
+  };
+
   const handleReset = () => {
     const savedStaffCode = localStorage.getItem('saved_staffcode') || '';
+    setSelectedCountry('India');
     setFormData({
       name: '',
       email: '',
@@ -150,6 +165,7 @@ export default function PublicForm() {
 
       setStatus('success');
       toast.success('Registration completed successfully!');
+      setSelectedCountry('India');
       setFormData({
         name: '', email: '', mobile: '', city: '', state: '',
         designation: '', institute: '', department: '',
@@ -372,12 +388,12 @@ export default function PublicForm() {
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Country</label>
                 <div className="relative">
                   <select
-                    name="region_type"
-                    value={formData.region_type} onChange={handleChange}
+                    name="country"
+                    value={selectedCountry} onChange={handleCountryChange}
                     className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all appearance-none font-medium"
                   >
                     {COUNTRIES.map(c => (
-                      <option key={c.label} value={c.value}>{c.label}</option>
+                      <option key={c.label} value={c.label}>{c.label}</option>
                     ))}
                   </select>
                   <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
