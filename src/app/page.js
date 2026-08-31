@@ -4,71 +4,18 @@ import { useState, useEffect } from 'react';
 import { Loader2, CheckCircle2, AlertCircle, MapPin, Briefcase, Mail, Phone, Users, ShieldAlert, RotateCcw } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-const COUNTRIES = [
-  { label: 'India', value: 'indian', code: '+91' },
-  { label: 'United States', value: 'abroad', code: '+1' },
-  { label: 'United Kingdom', value: 'abroad', code: '+44' },
-  { label: 'Canada', value: 'abroad', code: '+1' },
-  { label: 'Australia', value: 'abroad', code: '+61' },
-  { label: 'United Arab Emirates', value: 'abroad', code: '+971' },
-  { label: 'Singapore', value: 'abroad', code: '+65' },
-  { label: 'Germany', value: 'abroad', code: '+49' },
-  { label: 'France', value: 'abroad', code: '+33' },
-  { label: 'Japan', value: 'abroad', code: '+81' },
-  { label: 'China', value: 'abroad', code: '+86' },
-  { label: 'Saudi Arabia', value: 'abroad', code: '+966' },
-  { label: 'Qatar', value: 'abroad', code: '+974' },
-  { label: 'Kuwait', value: 'abroad', code: '+965' },
-  { label: 'Oman', value: 'abroad', code: '+968' },
-  { label: 'Bahrain', value: 'abroad', code: '+973' },
-  { label: 'Nepal', value: 'abroad', code: '+977' },
-  { label: 'Bangladesh', value: 'abroad', code: '+880' },
-  { label: 'Sri Lanka', value: 'abroad', code: '+94' },
-  { label: 'Pakistan', value: 'abroad', code: '+92' },
-  { label: 'Malaysia', value: 'abroad', code: '+60' },
-  { label: 'Indonesia', value: 'abroad', code: '+62' },
-  { label: 'Thailand', value: 'abroad', code: '+66' },
-  { label: 'Vietnam', value: 'abroad', code: '+84' },
-  { label: 'Philippines', value: 'abroad', code: '+63' },
-  { label: 'South Korea', value: 'abroad', code: '+82' },
-  { label: 'South Africa', value: 'abroad', code: '+27' },
-  { label: 'Nigeria', value: 'abroad', code: '+234' },
-  { label: 'Kenya', value: 'abroad', code: '+254' },
-  { label: 'Egypt', value: 'abroad', code: '+20' },
-  { label: 'Brazil', value: 'abroad', code: '+55' },
-  { label: 'Mexico', value: 'abroad', code: '+52' },
-  { label: 'Argentina', value: 'abroad', code: '+54' },
-  { label: 'Italy', value: 'abroad', code: '+39' },
-  { label: 'Spain', value: 'abroad', code: '+34' },
-  { label: 'Netherlands', value: 'abroad', code: '+31' },
-  { label: 'Switzerland', value: 'abroad', code: '+41' },
-  { label: 'Sweden', value: 'abroad', code: '+46' },
-  { label: 'Norway', value: 'abroad', code: '+47' },
-  { label: 'Denmark', value: 'abroad', code: '+45' },
-  { label: 'Finland', value: 'abroad', code: '+358' },
-  { label: 'Ireland', value: 'abroad', code: '+353' },
-  { label: 'Belgium', value: 'abroad', code: '+32' },
-  { label: 'Austria', value: 'abroad', code: '+43' },
-  { label: 'Poland', value: 'abroad', code: '+48' },
-  { label: 'Russia', value: 'abroad', code: '+7' },
-  { label: 'Turkey', value: 'abroad', code: '+90' },
-  { label: 'Israel', value: 'abroad', code: '+972' },
-  { label: 'New Zealand', value: 'abroad', code: '+64' },
-  { label: 'Other / Abroad', value: 'abroad', code: '' }
-];
-
 export default function PublicForm() {
-  const [selectedCountry, setSelectedCountry] = useState('India');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     mobile: '',
+    country: '',
     city: '',
     state: '',
     designation: '',
     institute: '',
     department: '',
-    region_type: 'indian',
+    region_type: '',
     country_code: '',
     status: 'active',
     tag1: '',
@@ -90,32 +37,19 @@ export default function PublicForm() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleCountryChange = (e) => {
-    const countryName = e.target.value;
-    setSelectedCountry(countryName);
-    const countryObj = COUNTRIES.find(c => c.label === countryName);
-    if (countryObj) {
-      setFormData(prev => ({
-        ...prev,
-        region_type: countryObj.value,
-        country_code: countryObj.code !== undefined ? countryObj.code : prev.country_code
-      }));
-    }
-  };
-
   const handleReset = () => {
     const savedStaffCode = localStorage.getItem('saved_staffcode') || '';
-    setSelectedCountry('India');
     setFormData({
       name: '',
       email: '',
       mobile: '',
+      country: '',
       city: '',
       state: '',
       designation: '',
       institute: '',
       department: '',
-      region_type: 'indian',
+      region_type: '',
       country_code: '',
       status: 'active',
       tag1: '',
@@ -165,11 +99,10 @@ export default function PublicForm() {
 
       setStatus('success');
       toast.success('Registration completed successfully!');
-      setSelectedCountry('India');
       setFormData({
-        name: '', email: '', mobile: '', city: '', state: '',
+        name: '', email: '', mobile: '', country: '', city: '', state: '',
         designation: '', institute: '', department: '',
-        region_type: 'indian', country_code: '', remarks: '', staffcode: formData.staffcode
+        region_type: '', country_code: '', remarks: '', staffcode: formData.staffcode
       });
     } catch (err) {
       console.error(err);
@@ -386,20 +319,12 @@ export default function PublicForm() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Country</label>
-                <div className="relative">
-                  <select
-                    name="country"
-                    value={selectedCountry} onChange={handleCountryChange}
-                    className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all appearance-none font-medium"
-                  >
-                    {COUNTRIES.map(c => (
-                      <option key={c.label} value={c.label}>{c.label}</option>
-                    ))}
-                  </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                  </div>
-                </div>
+                <input
+                  type="text" name="country"
+                  value={formData.country} onChange={handleChange}
+                  className="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all font-medium"
+                  placeholder="e.g. India, United States, Germany..."
+                />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">State</label>
