@@ -72,7 +72,7 @@ export default function PublicForm() {
     setStatus('submitting');
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://apicrm.resolglobal.in/api';
+      const apiUrl = 'https://apicrm.resolglobal.in/api';
       const res = await fetch(`${apiUrl}/public-form/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
